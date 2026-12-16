@@ -1,0 +1,32 @@
+{
+  "name": "consentdiff",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Git diff for privacy behavior. Open-source privacy regression testing framework for modern web applications.",
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@9.15.4",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "test:e2e": "vitest run --config vitest.e2e.config.ts",
+    "clean": "turbo run clean",
+    "dev": "turbo run dev"
+  },
+  "devDependencies": {
+    "@consentdiff/consent-manager": "workspace:*",
+    "@consentdiff/core": "workspace:*",
+    "@consentdiff/diff-engine": "workspace:*",
+    "@consentdiff/reporters": "workspace:*",
+    "@consentdiff/rules-engine": "workspace:*",
+    "@consentdiff/snapshot-schema": "workspace:*",
+    "@types/node": "^22.10.5",
+    "turbo": "^2.3.3",
+    "typescript": "^5.7.3",
+    "vitest": "^2.1.8"
+  }
+}

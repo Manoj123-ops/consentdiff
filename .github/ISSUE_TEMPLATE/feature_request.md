@@ -1,0 +1,12 @@
+---
+name: Feature request
+about: Suggest an idea for ConsentDiff
+title: "[Feature]: "
+labels: enhancement
+---
+
+## Is your feature request related to a problem?
+A clear and concise description of what the problem is.
+
+## Proposed solution
+Describe the solution you'd like.

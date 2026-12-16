@@ -1,0 +1,17 @@
+{
+  "target": "http://localhost:3000",
+  "scenarios": [
+    { "name": "no-consent", "actions": [], "waitAfterActionsMs": 1000 },
+    {
+      "name": "marketing-consent",
+      "actions": [
+        { "type": "wait-for-selector", "selector": "#accept-marketing" },
+        { "type": "click", "selector": "#accept-marketing" }
+      ],
+      "waitAfterActionsMs": 1500
+    }
+  ],
+  "browser": { "engine": "chromium", "headless": true },
+  "privacy": { "redactSensitiveData": true, "authorizedTarget": true },
+  "rules": { "failOn": "medium", "allowlist": ["cdn.example.com"] }
+}

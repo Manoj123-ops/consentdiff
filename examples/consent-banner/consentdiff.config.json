@@ -1,0 +1,19 @@
+{
+  "target": "http://localhost:3000",
+  "scenarios": [
+    { "name": "no-consent", "actions": [], "waitAfterActionsMs": 1000 },
+    {
+      "name": "necessary-only",
+      "actions": [{ "type": "click", "selector": "#accept-necessary" }],
+      "waitAfterActionsMs": 1000
+    },
+    {
+      "name": "full-consent",
+      "actions": [{ "type": "click", "selector": "#accept-all" }],
+      "waitAfterActionsMs": 1500
+    }
+  ],
+  "browser": { "engine": "chromium", "headless": true },
+  "privacy": { "redactSensitiveData": true, "authorizedTarget": true },
+  "rules": { "failOn": "high", "allowlist": [] }
+}

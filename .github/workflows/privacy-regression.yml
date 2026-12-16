@@ -1,0 +1,45 @@
+name: Privacy Regression Test
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  privacy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install
+
+      - name: Install Chromium
+        run: pnpm --filter @consentdiff/browser-engine exec playwright install chromium
+
+      - name: Run ConsentDiff
+        run: |
+          pnpm --filter @consentdiff/cli exec consentdiff scan \
+            --url http://localhost:3000 \
+            --baseline consentdiff-baseline.json \
+            --format html \
+            --output consentdiff-report.html
+        if: false # Enable once your target app server and baseline are configured
+
+      - name: Upload Privacy Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: consentdiff-report
+          path: consentdiff-report.html
+          if-no-files-found: ignore

@@ -1,0 +1,40 @@
+{
+  "name": "@consentdiff/cli",
+  "version": "0.1.0",
+  "description": "Developer CLI for ConsentDiff privacy regression testing.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "consentdiff": "./dist/bin.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "clean": "node -e \"require('fs').rmSync('dist', { recursive: true, force: true })\""
+  },
+  "dependencies": {
+    "@consentdiff/consent-manager": "workspace:*",
+    "@consentdiff/core": "workspace:*",
+    "@consentdiff/diff-engine": "workspace:*",
+    "@consentdiff/reporters": "workspace:*",
+    "@consentdiff/rules-engine": "workspace:*",
+    "@consentdiff/snapshot-schema": "workspace:*",
+    "chalk": "^5.4.1",
+    "commander": "^13.1.0",
+    "ora": "^8.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.5",
+    "typescript": "^5.7.3",
+    "vitest": "^2.1.8"
+  }
+}

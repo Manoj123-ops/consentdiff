@@ -1,0 +1,35 @@
+name: "ConsentDiff Privacy Regression Test"
+description: "Run ConsentDiff to detect privacy regressions and publish a pull request summary."
+author: "ConsentDiff Contributors"
+inputs:
+  url:
+    description: "Target URL of the running application to scan."
+    required: true
+  baseline:
+    description: "Path to the baseline snapshot JSON file."
+    required: true
+  scenario:
+    description: "Consent scenario name to execute."
+    required: false
+    default: "no-consent"
+  fail-on:
+    description: "Minimum severity threshold to fail the workflow."
+    required: false
+    default: "high"
+  report-path:
+    description: "Output path for the HTML privacy report."
+    required: false
+    default: "consentdiff-report.html"
+  config:
+    description: "Optional path to consentdiff.config.json."
+    required: false
+outputs:
+  findings-count:
+    description: "Total number of privacy findings."
+  exceeded-threshold:
+    description: "Whether findings exceeded the configured fail-on severity."
+  report-path:
+    description: "Path to the generated HTML report."
+runs:
+  using: "node20"
+  main: "dist/bin.js"
