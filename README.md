@@ -13,16 +13,29 @@
 
 ---
 
-## Why ConsentDiff?
+## What Is ConsentDiff & How Is It Helpful?
 
-Modern web apps frequently introduce unintentional privacy regressions when dependencies update, tag managers change, or components mount before consent:
+**ConsentDiff** is an automated, developer-first **privacy regression testing framework** that works like `git diff` for your web application's runtime privacy behavior. Instead of relying on manual browser DevTools audits or generic SaaS cookie scanners, ConsentDiff runs inside your development and CI/CD pipeline to catch privacy regressions before they reach production.
 
-- A third-party SDK fires a network request before the user interacts with the consent banner.
-- A new `localStorage` key or cookie is written prior to consent.
-- A cookie loses its `Secure`, `HttpOnly`, or restrictive `SameSite` attribute.
-- A previously unseen external domain or script is introduced in a pull request.
+### How This Open-Source Project Helps Teams
 
-ConsentDiff treats privacy behavior like code: **capture a deterministic baseline, diff changes on every pull request, and fail CI when regressions exceed your policy.**
+1. **Catch Silent Tracking Regressions in Pull Requests**: A single npm dependency update, marketing tag change, or component refactor can unexpectedly load a third-party script or beacon. ConsentDiff compares every PR against a committed baseline snapshot and flags new external domains, requests, cookies, and storage writes immediately.
+2. **Verify Consent Gating Automatically**: Test your application across `no-consent`, `necessary-only`, `analytics-consent`, `marketing-consent`, and `full-consent` states to verify that non-essential tracking does **not** fire before user consent.
+3. **Protect Cookie & Storage Hygiene**: Detect newly introduced cookies, `localStorage`/`sessionStorage` writes before consent, and security attribute downgrades (`Secure`, `HttpOnly`, `SameSite`).
+4. **Local-First, Zero-Cost & Secret-Safe**: Runs 100% locally with Playwright Chromium—no paid APIs, no external telemetry, automatic redaction of auth headers/tokens, and SHA-256 fingerprinting of cookie/storage values.
+5. **Actionable CI/CD Evidence**: Produces deterministic diffs, severity-ranked findings (`CD001`–`CD009`), terminal output, JSON, HTML reports, and GitHub PR summaries.
+
+---
+
+## Screenshots
+
+### Terminal Diff Report (`consentdiff scan` / `consentdiff diff`)
+
+![ConsentDiff Terminal Diff Report](docs/assets/terminal-report.png)
+
+### Standalone HTML Privacy Regression Report (`--format html`)
+
+![ConsentDiff HTML Privacy Regression Report](docs/assets/html-report.png)
 
 ---
 
